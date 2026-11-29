@@ -1,4 +1,4 @@
-package BasicProgramming.Jobsheet_10.assignment_02;
+package BasicProgramming.Jobsheet_11.assignment_02;
 import java.util.Scanner;
 public class Experiment_02 {
     public static void main(String[] args) {
