@@ -18,5 +18,6 @@ public class Task01_24 {
             System.out.println(number);
         }
         System.out.println(Arrays.toString(numbers));
+
     }
 }

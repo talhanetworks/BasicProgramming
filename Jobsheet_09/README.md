@@ -340,8 +340,260 @@ Ans: The break; statement is used to stop the loop immediately when the searched
 found. It prevents the program from checking the remaining elements because the required 
 value has already been located. 
 
-2.2. Modify the Part A code so that the program accepts, as user input, the number of elements in the
+2. Modify the Part A code so that the program accepts, as user input, the number of elements in the
 scores array, the array contents, and a value (key) to search for, and then prints the index position of
 that value (key) in the array.
 
-``` java 
+3. Explain step by step how the bubble sort algorithm in Part B works, using the test data 
+provided!  
+Ans: Bubble sort works by comparing two adjacent elements in an array. If the first element 
+is greater than the second element, their positions are exchanged. This process continues 
+until the largest value moves to the last position. The process is repeated until all elements 
+are arranged from the smallest to the largest. 
+Original array: 78, 65, 90, 55, 88, 72 
+Initial: 78, 65, 90, 55, 88, 72 
+Comparison 1: 65, 78, 55, 88, 72, 90 
+Comparison 2: 65, 55, 78, 72, 88, 90 
+Comparison 3: 55, 65, 72, 78, 88, 90 
+Comparison 4: 55, 65, 72, 78, 88, 90   Final Output: 55, 65, 72, 78, 88, 90   
+
+----
+### 4.1. Assignment 1 — Managing Student Scores
+Write a program that can store and manage student scores (integers). The program must provide features
+to:
+• Enter the number of student scores to be input.
+• Enter each student score one by one.
+• Calculate the average of all of the scores entered.
+• Display the highest and lowest scores.
+• Display all of the scores entered, along with their pass/fail status (PASS / FAIL).
+
+#### Code:
+``` java
+package assignment_05;
+import java.util.Scanner;
+import java.util.Arrays;
+public class ManagingStudentsScores_24 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter the number of student scores: ");
+        int n = input.nextInt();
+
+        int[] scores = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter score for student " + (i + 1) + ": ");
+            scores[i] = input.nextInt();
+        }
+
+        int sum = 0;
+        for (int score : scores) {
+            sum += score;
+        }
+        double average = (double) sum / n;
+
+        int highest = scores[0];
+        int lowest = scores[0];
+
+        for (int score : scores) {
+            if (score > highest) {
+                highest = score;
+            }
+            if (score < lowest) {
+                lowest = score;
+            }
+        }
+        System.out.println("\nAverage score : " + average);
+        System.out.println("Highest score : " + highest);
+        System.out.println("Lowest score  : " + lowest);
+
+        int passingScore = 60;
+
+        System.out.println("\nAll scores and status:");
+        System.out.println("---------------------------");
+        System.out.println("No.\tScore\tStatus");
+        System.out.println("---------------------------");
+
+        for (int i = 0; i < n; i++) {
+            String status = (scores[i] >= passingScore) ? "Pass" : "Fail";
+            System.out.println((i + 1) + "\t" + scores[i] + "\t" + status);
+        }
+
+        input.close();
+    }
+}
+```
+#### Output:
+    Enter the number of student scores: 5
+    Enter score for student 1: 96
+    Enter score for student 2: 55
+    Enter score for student 3: 65
+    Enter score for student 4: 65 
+    Enter score for student 5: 53
+
+    Average score : 66.8
+    Highest score : 96
+    Lowest score  : 53
+
+    All scores and status:
+    ---------------------------
+    No.     Score   Status
+    ---------------------------
+    1       96      Pass
+    2       55      Fail
+    3       65      Pass
+    4       65      Pass
+    5       53      Fail
+
+---
+#### 4.2. Assignment 2 — Campus Café Ordering Application
+Write a program that can manage food and beverage orders at a campus café. The program provides a
+predefined menu list, allows users to select menu items through a search feature, records orders, and
+calculates the total cost.
+Café menu list (initialize an array of String at declaration):
+String[] menu = {"Fried Rice", "Fried Noodles", "Toast", "French Fries", "Pulled
+Tea", "Cappuccino", "Chocolate Ice"};
+int[] prices = {15000, 13000, 10000, 12000, 8000, 18000, 20000};
+The program you write must meet the following requirements:
+• Menu search feature: the user enters the name of the food or beverage they want to order, and the
+program searches for that name in the menu array using the linear search algorithm. If it is found,
+display its price; if it is not found, inform the user that the menu item is not available.
+• Ordering feature: the user enters the number of items to order, then for each item selects a menu
+name (which must be validated to ensure it exists in the menu list). Store the names of the ordered
+items in a one-dimensional array that is separate from the main menu array.
+• Calculate and display the total cost of all of the orders entered by the user.
+• Display the list of orders that have been made, along with the total cost, in a neat and easy-to-read
+format.
+
+#### Programm:
+``` java
+package assignment_06;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CampusCoffeOrderingSystem_24 {
+     static String[] menu = {"Fried Rice", "Fried Noodles", "Toast", "French Fries",
+                            "Pulled Tea", "Cappuccino", "Chocolate Ice"};
+     static int[] prices = {15000, 13000, 10000, 12000, 8000, 18000, 20000};
+ 
+
+     static int linearSearch(String name) {
+        for (int i = 0; i < menu.length; i++) {
+            if (menu[i].equalsIgnoreCase(name.trim())) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static void displayMenu() {
+        System.out.println("========== CAFE MENU ==========");
+        for (int i = 0; i < menu.length; i++) {
+            System.out.printf("%d. %-15s Rp %,d%n", (i + 1), menu[i], prices[i]);
+        }
+        System.out.println("===============================");
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        displayMenu();
+
+        System.out.print("\nSearch menu item: ");
+        String searchName = input.nextLine();
+        int found = linearSearch(searchName);
+
+        if (found != -1) {
+            System.out.printf("'%s' is available. Price: Rp %,d%n", menu[found], prices[found]);
+        } else {
+            System.out.println("Sorry, '" + searchName + "' is not available on the menu.");
+        }
+
+        int n;
+        do {
+            System.out.print("\nEnter the number of items to order: ");
+            while (!input.hasNextInt()) {
+                System.out.print("Invalid input. Enter a number: ");
+                input.next();
+            }
+            n = input.nextInt();
+            if (n <= 0) {
+                System.out.println("Number of items must be greater than 0.");
+            }
+        } while (n <= 0);
+        input.nextLine(); // clear leftover newline
+
+        String[] orders = new String[n]; // separate array for ordered items
+        int[] orderPrices = new int[n];  // price for each ordered item
+        int total = 0;
+
+        for (int i = 0; i < n; i++) {
+            while (true) {
+                System.out.print("Enter menu name for item " + (i + 1) + ": ");
+                String name = input.nextLine();
+                int index = linearSearch(name); // validate against menu
+
+                if (index != -1) {
+                    orders[i] = menu[index];
+                    orderPrices[i] = prices[index];
+                    total += prices[index];
+                    break;
+                } else {
+                    System.out.println("Menu item not found. Please try again.");
+                }
+            }
+        }
+
+        System.out.println("\n============== ORDER SUMMARY ==============");
+        System.out.printf("%-5s %-18s %12s%n", "No.", "Item", "Price");
+        System.out.println("-------------------------------------------");
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%-5d %-18s Rp %,9d%n", (i + 1), orders[i], orderPrices[i]);
+        }
+        System.out.println("-------------------------------------------");
+        System.out.printf("%-24s Rp %,9d%n", "TOTAL COST", total);
+        System.out.println("===========================================");
+
+        input.close();
+    }
+}
+```
+#### Output:
+    ========== CAFE MENU ==========
+    1. Fried Rice      Rp 15,000
+    2. Fried Noodles   Rp 13,000
+    3. Toast           Rp 10,000
+    4. French Fries    Rp 12,000
+    5. Pulled Tea      Rp 8,000
+    6. Cappuccino      Rp 18,000
+    7. Chocolate Ice   Rp 20,000
+    ===============================
+
+    Search menu item: 5
+    Sorry, '5' is not available on the menu.
+
+    Enter the number of items to order: 5
+    Enter menu name for item 1: Fried rice
+    Enter menu name for item 2: coffe 
+    Menu item not found. Please try again.
+    Enter menu name for item 2: Fride noodles
+    Menu item not found. Please try again.
+    Enter menu name for item 2: fride noodles
+    Menu item not found. Please try again.
+    Enter menu name for item 2: Fried noodles
+    Enter menu name for item 3: chocolate ice 
+    Enter menu name for item 4: French Fries  
+    Enter menu name for item 5: French Fries  
+
+    ============== ORDER SUMMARY ==============
+    No.   Item                      Price
+    -------------------------------------------
+    1     Fried Rice         Rp    15,000
+    2     Fried Noodles      Rp    13,000
+    3     Chocolate Ice      Rp    20,000
+    4     French Fries       Rp    12,000
+    5     French Fries       Rp    12,000
+    -------------------------------------------
+    TOTAL COST               Rp    72,000
+    ===========================================
+
+
+-----
