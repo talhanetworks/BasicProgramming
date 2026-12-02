@@ -18,18 +18,50 @@ public class Experiment_02 {
             System.out.print("Add another audience member? (y/n): ");
             choice = input.next();
 
+            if (menu == 1) { 
+                while (true) {
+                    System.out.print("Enter name: ");
+                    name = sc.nextLine();
+                    System.out.print("Enter row: ");
+                    row = sc.nextInt();
+                    System.out.print("Enter column: ");
+                    col = sc.nextInt();
+                    sc.nextLine(); // consume leftover newline
+
+                    audience[row - 1][col - 1] = name;
+
+                    System.out.print("Add another audience member? (y/n): ");
+                    choice = sc.nextLine();
+                    if (choice.equalsIgnoreCase("n")) {
+                        break;
+                    }
+                }
+            } else if (menu == 2) {
+                System.out.println("\n=== AUDIENCE LIST ===");
+                for (int i = 0; i < audience.length; i++) {
+                    for (int j = 0; j < audience[i].length; j++) {
+                        System.out.print(audience[i][j] + "\t");
+                    }
+                    System.out.println();
+                }
+            } else if (menu == 3) {
+                System.out.println("Program exited.");
+                break;
+            } else {
+                System.out.println("Invalid menu choice!");
+            }
+        } 
+
             if (choice.equalsIgnoreCase("n")){
                 break;
             }
             input.nextLine();
         }
+    }
+
 
         //1.the elements of an array filled form scanner in order starting from 0 bcs arrays are indexed data starting from 0. if you skip one of them then it will be null. so it might cause an error if you try to access the null value.
 
-        //2.
 
 
 
-
-    }
-}
