@@ -262,4 +262,299 @@ public class Experiment_02 {
     Enter row: 4
     Enter column: 2
     Add another audience member? (y/n): n
+##### Questions 
+1. Must the elements of an array be filled from Scanner in order, starting from index 0?
+Explain!
+2. Modify the program so that it shows the following menu:
+Menu Function
+1 Enter audience data
+2 Show the audience list
+3 Exit
+3. Modify the program to handle a row or column number that does not exist (for example
+row 7 or column 0).
+4. In menu 1, display a warning if the chosen seat is already taken by another audience
+member, then ask for the row and column again.
+5. In menu 2, if a seat is empty (null), display *** instead of null.
+
+##### Answers:
+1. the elements of an array filled form scanner in order starting from 0 bcs arrays are indexed data starting from 0. if you skip one of them then it will be null. so it might cause an error if you try to access the null value.
+
+###### Question 2,3,4,5. updated program is gieven:
+``` java
+package BasicProgramming.Jobsheet_11.assignment_02;
+import java.util.Scanner;
+public class Experiment_02 {
+    public static void main(String[] args) {
+        // Scanner input = new Scanner(System.in);
+        // int row , col;
+        // String name, choice;
+        // String audience [][] = new String[4][2];
+        // while(true){
+        //     System.out.print("Enter name: ");
+        //     name = input.nextLine();
+        //     System.out.print("Enter row: ");
+        //     row = input.nextInt();
+        //     System.out.print("Enter column: ");
+        //     col = input.nextInt(); 
+
+        //     audience[row-1][col-1] = name;
+        //     System.out.print("Add another audience member? (y/n): ");
+        //     choice = input.next();
+
+         Scanner input = new Scanner(System.in);
+        int menu, row, col;
+        String name, choice;
+        String[][] audience = new String[4][2];   // 4 rows, 2 columns
+
+        while (true) {
+            // show the menu and read the user's choice
+            System.out.println("\n=== MENU ===");
+            System.out.println("1. Add audience");
+            System.out.println("2. Show audience list");
+            System.out.println("3. Exit");
+            System.out.print("Choose menu: ");
+            menu = input.nextInt();
+            input.nextLine();   
+
+                       if (menu == 1) {
+                while (true) {
+                    System.out.print("Enter name: ");
+                    name = input.nextLine();
+                    System.out.print("Enter row (1-4): ");
+                    row = input.nextInt();
+                    System.out.print("Enter column (1-2): ");
+                    col = input.nextInt();
+                    input.nextLine();   
+                   
+
+                    if (row < 1 || row > 4 || col < 1 || col > 2) {
+                        System.out.println("Invalid seat! Row must be 1-4 and column 1-2.");
+                    } else {
+                        audience[row - 1][col - 1] = name;   
+                        
+                    }
+
+                    System.out.print("Add another audience member? (y/n): ");
+                    choice = input.nextLine();
+                    if (choice.equalsIgnoreCase("n")) {
+                        break;      
+                    }
+                }
+            } else if (menu == 2) {
+                System.out.println("\n=== AUDIENCE LIST ===");
+                for (int i = 0; i < audience.length; i++) {
+                    for (int j = 0; j < audience[i].length; j++) {
+                        if (audience[i][j] == null) {
+                            System.out.print("-\t");                  // empty seat
+                        } else {
+                            System.out.print(audience[i][j] + "\t");
+                        }
+                    }
+                    System.out.println();
+                }
+            } else if (menu == 3) {
+                System.out.println("Program exited.");
+                break;      
+                
+            } else {
+                System.out.println("Invalid menu choice!");
+            }
+        }
+
+            input.nextLine();
+        }
+    }
+```
+##### OutPut:
+    === MENU ===
+    1. Add audience
+    2. Show audience list
+    3. Exit
+    Choose menu: 1
+    Enter name: Talha
+    Enter row (1-4): 3
+    Enter column (1-2): 2
+    Add another audience member? (y/n): y
+    Enter name: wali
+    Enter row (1-4): 3
+    Enter column (1-2): 1
+    Add another audience member? (y/n): y
+    Enter name: shehan
+    Enter row (1-4): 1
+    Enter column (1-2): 2
+    Add another audience member? (y/n): y
+    Enter name: janteroz
+    Enter row (1-4): 1
+    Enter column (1-2): 2
+    Add another audience member? (y/n): n
+
+    === MENU ===
+    1. Add audience
+    2. Show audience list
+    3. Exit
+    Choose menu: 2
+
+    === AUDIENCE LIST ===
+    -       janteroz
+    -       -
+    wali    Talha
+    -       -
+
+    === MENU ===
+    1. Add audience
+    2. Show audience list
+    3. Exit
+    Choose menu: 3
+    Program exited.
+
+--- 
+#### Experiment 3: 2-Dimensional Array with Rows of Different Lengths
+In this experiment you create a 2-dimensional array in which each row has a different number of
+columns.
+Step 1: Create the file and the program skeleton
+Create a new file Numbers<StudentNo>.java, then write the skeleton of main(). Also add import
+java.util.Arrays;, because the program uses Arrays.
+Step 2: Declare and instantiate a jagged array
+Create a 2-dimensional array named myNumbers with int elements. The array has 3 rows. The first
+row has 5 columns, the second row has 3 columns, and the third row has 1 column.
+
+##### Program:
+``` java
+package assignment_03;
+import java.util.Scanner;
+import java.util.Arrays;
+public class Number_24 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[][] myNumbers = new int[3][];
+        myNumbers[0] = new int[5];
+        myNumbers[1] = new int[3];
+        myNumbers[2] = new int[1];
+        for (int i=0; i< myNumbers.length; i++){
+            System.out.println(Arrays.toString(myNumbers[i]));
+        }
+    }
+}
+```
+#### OutPut:
+    [0, 0, 0, 0, 0]
+    [0, 0, 0]
+    [0]
+
+##### Questions:
+1. What does Arrays.toString() do?
+2. In Code 16, Arrays.toString() is called on myNumbers[i]. Change the call to
+Arrays.toString(myNumbers), then compile and run the program. What is displayed?
+Explain.
+3. Also run System.out.println(Arrays.deepToString(myNumbers));. Compare the result with
+Code 16. Why is deepToString() needed for a 2-dimensional array?
+4. What is the default value of an array element of type int?
+5. Add the following code to display the length of each row. Compile and run it, then observe
+the result.
+1 for (int i = 0; i < myNumbers.length; i++) {
+2 System.out.println("Length of row " + (i + 1) + ": " +
+myNumbers[i].length);
+3 }
+Code 17: length of each row
+6. The array myNumbers has a different length for each row. Can the length of an array be
+changed after it has been instantiated? Explain.
+7. After instantiation, run myNumbers[0] = new int[7];, then print myNumbers.length and
+myNumbers[0].length. Which value changes? Why?
+
+##### Answers:
+1. It converts a 1-dimensional array into a readable String, showing all elements inside square brackets separated by commas, e.g. [0, 0, 0].
+2. It prints something like [[I@1b6d3586, [I@4554617c,   [I@74a14482]. Each element of myNumbers is itself an array (an object), so toString() prints each inner array's memory reference (type + hash code) instead of its contents.
+3. It prints [[0, 0, 0, 0, 0], [0, 0, 0], [0]]. It goes "deep" into nested arrays and prints the actual values of every inner array in one call, while toString() only handles one level and shows references for inner arrays.
+4. The default value is 0
+5.  Length of row 1: 5
+    Length of row 2: 3
+    Length of row 3: 1
+6. No. Once an array is created, its length is fixed. To get a different size, you must create a new array (and copy the values if needed).
+7. myNumbers.length    -> 3  (unchanged)
+   myNumbers[0].length -> 7  (changed)
+
+myNumbers.length stays 3 because the outer array still has 3 rows. myNumbers[0].length becomes 7 because we assigned a brand-new array of size 7 to row 0 (the old 5-element array is discarded, not resized).
+
+----
+#### Experiment 4: SIAKAD Case Study
+In the Academic Information System (SIAKAD), a lecturer enters the scores of three courses,
+namely Programming Fundamentals, Mathematics, and CTPS, for 4 students
+Step 1: Create the file and the program skeleton
+Create a new file SIAKAD<StudentNo>.java, then write the skeleton of main() with an import and a
+Scanner declaration.
+Step 2. Declare the scores array
+Create an int array named scores with 4 rows (students) and 3 columns (courses).
+Step 3: Fill the scores with Scanner and a nested loop
+Step 4: Compute and display the average of each student
+Modify Step 3 so that the average score of each student is also displayed
+Step 5: Compute and display the average of each course
+Add the following code after the loop in Step 4. The average of a course is computed by adding up
+a column, then dividing by the number of students.
+
+##### Program:
+``` java
+package assignment_04;
+import java.util.Scanner;
+import java.util.Arrays;
+public class SIAKAD_24 {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int [][] scores = new int[4][3];
+        for (int i = 0; i < scores.length; i++) {
+            System.out.println("Enter scores for student no. " + (i + 1));
+            double totalPerStudent = 0;
+            for (int j = 0; j < scores[i].length; j++) {
+                System.out.print("Score for course " + (j + 1) + ": ");
+                scores[i][j] = input.nextInt();
+                totalPerStudent += scores[i][j];
+            }
+            System.out.printf("Average score: %.2f%n", totalPerStudent / scores[i].length);
+        }
+        System.out.println("\n========================================");
+        System.out.println("Average score of each course:");
+        for (int j = 0; j < scores[0].length; j++) {
+            double totalPerCourse = 0;
+            for (int i = 0; i < scores.length; i++) {
+                totalPerCourse += scores[i][j];
+            }
+            System.out.printf("Course " + (j + 1) + ": %.2f%n", totalPerCourse / scores.length);
+        }
+        
+    }
+}
+```
+##### OUtPUT:
+    Enter scores for student no. 1
+    Score for course 1: 9
+    Score for course 2: 09
+    Score for course 3: 09
+    Average score: 9.00
+    Enter scores for student no. 2
+    Score for course 1: 90
+    Score for course 2: 98
+    Score for course 3: 98
+    Average score: 95.33
+    Enter scores for student no. 3
+    Score for course 1: 89
+    Score for course 2: 87
+    Score for course 3: 87
+    Average score: 87.67
+    Enter scores for student no. 4
+    Score for course 1: 89
+    Score for course 2: 89
+    Score for course 3: 89
+    Average score: 89.00
+
+    ========================================
+    Average score of each course:
+    Course 1: 69.25
+    Course 2: 70.75
+    Course 3: 70.75
+
+
+
+
+
+
  
