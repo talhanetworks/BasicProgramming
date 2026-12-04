@@ -552,7 +552,244 @@ public class SIAKAD_24 {
     Course 2: 70.75
     Course 3: 70.75
 
+#### Questions:
+1. What if the number of students and the number of courses change? Modify the SIAKAD
+program so that both numbers can be decided while the program runs.
+##### Ansswes:
+1. ###### Program:
+``` java
+package assignment_04;
+import java.util.Scanner;
+import java.util.Arrays;
+public class SIAKAD_Q1_24 {
+    public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
 
+        System.out.print("Number of students: ");
+        int numStudents = sc.nextInt();
+        System.out.print("Number of courses: ");
+        int numCourses = sc.nextInt();
+
+        int[][] scores = new int[numStudents][numCourses];
+
+        for (int i = 0; i < scores.length; i++) {
+            System.out.println("Enter scores for student no. " + (i + 1));
+            double totalPerStudent = 0;
+
+            for (int j = 0; j < scores[i].length; j++) {
+                System.out.print("Score for course " + (j + 1) + ": ");
+                scores[i][j] = sc.nextInt();
+                totalPerStudent += scores[i][j];
+            }
+            System.out.println("Average score: " + totalPerStudent / scores[i].length);
+        }
+
+        System.out.println("\nAverage score of each course:");
+        for (int j = 0; j < scores[0].length; j++) {
+            double totalPerCourse = 0;
+            for (int i = 0; i < scores.length; i++) {
+                totalPerCourse += scores[i][j];
+            }
+            System.out.printf("Course " + (j + 1) + ": %.2f%n", totalPerCourse / scores.length);
+        }
+    }
+}
+```
+##### OutPUt:
+    Number of students: 3
+    Number of courses: 2
+    Enter scores for student no. 1
+    Score for course 1: 90
+    Score for course 2: 99
+    Average score: 94.5
+    Enter scores for student no. 2
+    Score for course 1: 89
+    Score for course 2: 09
+    Average score: 49.0
+    Enter scores for student no. 3
+    Score for course 1: 09
+    Score for course 2: 89
+    Average score: 49.0
+
+    Average score of each course:
+    Course 1: 62.67
+    Course 2: 65.67
+----
+2. Unentered scores default to 0 and pull the average down (80 and 90 with one missing score gives 56.7 instead of 85). Yes, the program should distinguish "not entered" from "0", for example by using Integer[][] with null, or -1, and skipping those values when averaging.
+
+----
+##### Independent Assignment (75 minutes)
+Implement the flowchart of the survey exercise from the Programming Fundamentals (theory)
+slides in a Java program. The survey data consists of 10 respondents and 6 questions with
+answers from 1 to 5. The program must:
+• store the survey results in a 2-dimensional array;
+• display the average score for each respondent;
+• display the average score for each question;
+• display the overall average score.
+
+##### D. Reflection
+1. Name two real-world situations that can be modeled with a 2-dimensional array, and
+explain what the rows and columns represent.
+2. What is the main difference between a square 2-dimensional array and a jagged array?
+Give one example use case for each.
+3. In which part of this jobsheet did you make index mistakes most often? How can you
+prevent them?
+
+
+#### Code:
+``` java
+package IndependentAssignment_05;
+import java.util.Scanner;
+import java.util.Arrays;
+public class Survey_24 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        final int NUM_RESPONDENTS = 10;
+        final int NUM_QUESTIONS = 6;
+
+        int[][] survey = new int[NUM_RESPONDENTS][NUM_QUESTIONS];
+        double totalOverall = 0;
+
+        
+        for (int i = 0; i < NUM_RESPONDENTS; i++) {
+            System.out.println("Respondent " + (i + 1) + ":");
+            double totalPerRespondent = 0;
+
+            for (int j = 0; j < NUM_QUESTIONS; j++) {
+                System.out.print("  Answer for question " + (j + 1) + " (1-5): ");
+                survey[i][j] = sc.nextInt();
+                totalPerRespondent += survey[i][j];
+                totalOverall += survey[i][j];
+            }
+
+            double avgRespondent = totalPerRespondent / NUM_QUESTIONS;
+            System.out.printf("-> Average for Respondent %d: %.2f\n\n", (i + 1), avgRespondent);
+        }
+        System.out.println("=================================");
+        System.out.println("Average Score per Question:");
+        for (int j = 0; j < NUM_QUESTIONS; j++) {
+            double totalPerQuestion = 0;
+
+            for (int i = 0; i < NUM_RESPONDENTS; i++) {
+                totalPerQuestion += survey[i][j];
+            }
+
+            double avgQuestion = totalPerQuestion / NUM_RESPONDENTS;
+            System.out.printf("Question %d: %.2f\n", (j + 1), avgQuestion);
+        }
+        System.out.println("=================================");
+        double overallAverage = totalOverall / (NUM_RESPONDENTS * NUM_QUESTIONS);
+        System.out.printf("Overall Average Score: %.2f\n", overallAverage);
+        
+        sc.close();
+    }
+}
+```
+#### OutPut:
+    Respondent 1:
+     Answer for question 1 (1-5): 4
+     Answer for question 2 (1-5): 3
+     Answer for question 3 (1-5): 4
+     Answer for question 4 (1-5): 2
+     Answer for question 5 (1-5): 3
+     Answer for question 6 (1-5): 4
+    -> Average for Respondent 1: 3.33
+
+    Respondent 2:
+      Answer for question 1 (1-5): 3
+      Answer for question 2 (1-5): 2
+      Answer for question 3 (1-5): 3
+      Answer for question 4 (1-5): 5
+      Answer for question 5 (1-5): 2
+      Answer for question 6 (1-5): 3
+    -> Average for Respondent 2: 3.00
+
+    Respondent 3:
+      Answer for question 1 (1-5): 5
+      Answer for question 2 (1-5): 3
+      Answer for question 3 (1-5): 2
+      Answer for question 4 (1-5): 4
+      Answer for question 5 (1-5): 1
+      Answer for question 6 (1-5): 3
+    -> Average for Respondent 3: 3.00
+
+    Respondent 4:
+      Answer for question 1 (1-5): 4
+      Answer for question 2 (1-5): 2
+      Answer for question 3 (1-5): 
+    3
+      Answer for question 4 (1-5): 43
+      Answer for question 5 (1-5): 2
+      Answer for question 6 (1-5): 1
+    -> Average for Respondent 4: 9.17
+
+    Respondent 5:
+      Answer for question 1 (1-5): 3
+      Answer for question 2 (1-5): 2
+      Answer for question 3 (1-5): 3
+      Answer for question 4 (1-5): 2
+      Answer for question 5 (1-5): 4
+      Answer for question 6 (1-5): 5
+    -> Average for Respondent 5: 3.17
+
+    Respondent 6:
+      Answer for question 1 (1-5): 2
+      Answer for question 2 (1-5): 3
+      Answer for question 3 (1-5): 4
+      Answer for question 4 (1-5): 2
+      Answer for question 5 (1-5): 42
+      Answer for question 6 (1-5): 
+    2
+    -> Average for Respondent 6: 9.17
+
+    Respondent 7:
+      Answer for question 1 (1-5): 4
+      Answer for question 2 (1-5): 2
+      Answer for question 3 (1-5): 4
+      Answer for question 4 (1-5): 5
+      Answer for question 5 (1-5): 2
+      Answer for question 6 (1-5): 3
+    -> Average for Respondent 7: 3.33
+
+    Respondent 8:
+      Answer for question 1 (1-5): 1
+      Answer for question 2 (1-5): 3
+      Answer for question 3 (1-5): 3
+      Answer for question 4 (1-5): 42
+      Answer for question 5 (1-5): 2
+      Answer for question 6 (1-5): 3
+    -> Average for Respondent 8: 9.00
+
+    Respondent 9:
+      Answer for question 1 (1-5): 4
+      Answer for question 2 (1-5): 2
+      Answer for question 3 (1-5): 3
+      Answer for question 4 (1-5): 4
+      Answer for question 5 (1-5): 2
+      Answer for question 6 (1-5): 3
+    -> Average for Respondent 9: 3.00
+
+    Respondent 10:
+      Answer for question 1 (1-5): 42
+      Answer for question 2 (1-5): 3
+      Answer for question 3 (1-5): 2
+      Answer for question 4 (1-5): 3
+      Answer for question 5 (1-5): 2
+      Answer for question 6 (1-5): 3
+    -> Average for Respondent 10: 9.17
+
+    =================================
+    Average Score per Question:
+    Question 1: 7.20
+    Question 2: 2.50
+    Question 3: 3.10
+    Question 4: 11.20
+    Question 5: 6.20
+    Question 6: 3.00
+    =================================
+    Overall Average Score: 5.53
+
+---
 
 
 
