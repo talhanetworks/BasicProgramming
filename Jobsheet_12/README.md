@@ -107,6 +107,492 @@ Experiment Time: 40 minutes
 
 #### COde:
 ``` java
+package assignment_02;
+import java.util.Scanner;
+import java.util.ArrayList;
+public class Caffe_24 {
+    public static void Menu (String customerName, boolean isMember) {
+        Scanner input = new Scanner (System.in);
+        System.out.println("Welcome, " + customerName + "!");
+        if (isMember){
+            System.out.println("You are a member, you will get a discount of 10% on every purchase.");
+        }
+        System.out.println("===== CAFE RESTAURANT MENU =====");
+        System.out.println("1. Black Coffee - Rp 15,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
+        System.out.println("3. Latte - Rp 22,000");
+        System.out.println("4. Teh Tarik - Rp 12,000");
+        System.out.println("5. Toast - Rp 10,000");
+        System.out.println("6. Fried Noodles - Rp 18,000");
+        System.out.println("================================");
+        System.out.println("Please choose the menu you would like.");
+    }
+    public static void main(String[] args) {
+        Menu("John", true);
+    }
+    
+}
+```
+##### OutPut:
+    Welcome, John!
+    You are a member, you will get a discount of 10% on every purchase.
+    ===== CAFE RESTAURANT MENU =====
+    1. Black Coffee - Rp 15,000
+    2. Cappuccino - Rp 20,000
+    3. Latte - Rp 22,000
+    4. Teh Tarik - Rp 12,000
+    5. Toast - Rp 10,000
+    6. Fried Noodles - Rp 18,000
+    ================================
+    Please choose the menu you would like.
+
+##### Questions:
+1. What is the purpose of parameters in a function? Explain by referring to the 
+parameters customerName and isMember of the Menu() function: how do the values passed from main affect the output? Compare the results of Menu("Andi",
+true) and Menu("Budi", false) in step 4.
+2. Explain the difference between a parameter and an argument by pointing directly at
+the declaration Menu(String customerName, boolean isMember) and the call
+Menu("Andi", true).
+3. Try the following two calls one at a time: Menu() and Menu(true, "Andi"). Write
+down the error message that appears for each call. Based on these two errors, what
+rules must arguments follow when calling a function?
+4. Modify the program as follows:
+a. Add a parameter visitHour (int) to the Menu() function. If visitHour is between
+14 and 16, display the message "Happy Hour! 20% discount on all drinks".
+b. Change the main function so that the customer name, member status (y/n), and
+visit hour are read from the keyboard using Scanner, then passed as arguments to
+Menu().
+c. Test the program for a customer named "Budi" who is a member and arrives at
+15:00.
+5. Look at the following code snippet. Write down the output it produces, then explain
+why changing the value of name inside the changeName() function does not affect the
+variable name in the main function. Based on this result, is a parameter the same as a
+variable in main? Explain.
+1 public static void changeName(String name) {
+2 name = "Guest";
+3 System.out.println("Inside the function: " + name);
+4 }
+5
+6 public static void main(String[] args) {
+7 String name = "Andi";
+8 changeName(name);
+9 System.out.println("In main: " + name);
+10 }
+
+##### Answers:
+1. Parameters let a function receive input so it can behave differently each time without changing its code. customerName changes the greeting, and isMember decides whether the 10% discount message appears.
+
+	* Menu("Andi", true) → "Welcome, Andi!" + member discount message + menu.
+	* Menu("Budi", false) → "Welcome, Budi!" + menu only (no discount message).
+2. 	Parameter VS argument.
+    * Parameter: the variable in the declaration → String customerName, boolean isMember.
+	* Argument: the actual value passed in the call → "Andi", true.
+3. 	Wrong Call.
+    * Menu() → error: method Menu in class ... cannot be applied to given types; required: String,boolean; found: no arguments (actual and formal argument lists differ in length).
+	* Menu(true, "Andi") → error: incompatible types: boolean cannot be converted to String (and String to boolean).
+4. Modified Program:
+``` java
+package assignment_02;
+import java.util.Scanner;
+import java.util.ArrayList;
+public class Caffe_24 {
+    public static void Menu (String customerName, boolean isMember, int visitHours , int totalDiscount) {
+        Scanner input = new Scanner (System.in);
+        System.out.println("Welcome, " + customerName + "!");
+        if (isMember){
+            System.out.println("You are a member, you will get a discount of 10% on every purchase.");
+        } 
+        if (visitHours >= 14 && visitHours <= 16) {
+            System.out.println("Happy hours! 20% Discount on all drinks.");
+        }
+        System.out.println("===== CAFE RESTAURANT MENU =====");
+        System.out.println("1. Black Coffee - Rp 15,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
+        System.out.println("3. Latte - Rp 22,000");
+        System.out.println("4. Teh Tarik - Rp 12,000");
+        System.out.println("5. Toast - Rp 10,000");
+        System.out.println("6. Fried Noodles - Rp 18,000");
+        System.out.println("================================");
+        System.out.println("Please choose the menu you would like.");
+    }
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+       // Menu("John", true, 15);
+        System.out.print("Enter Customer Name: ");
+        String customerName = input.nextLine();
+        System.out.print("Are you a member? (y/n): ");
+        String isMemberResponse = input.nextLine();
+        boolean isMember = isMemberResponse.equalsIgnoreCase("y");
+        System.out.print("Enter Visit Hours: ");
+        int visitHours = input.nextInt();
+        //int totalDiscount = 0;
+        int totalDiscount = 0;
+        if (isMember) {
+            totalDiscount += 10;
+        }
+        if (visitHours >= 14 && visitHours <= 16) {
+            totalDiscount += 20;
+        }
+
+        Menu(customerName, isMember, visitHours, totalDiscount);
+        System.out.println("Total Discount: " + totalDiscount + "%");
+    }
+    
+}
+```
+##### OutPut:
+    Enter Customer Name: Talha
+    Are you a member? (y/n): y
+    Enter Visit Hours: 16
+    Welcome, Talha!
+    You are a member, you will get a discount of 10% on every purchase.
+    Happy hours! 20% Discount on all drinks.
+    ===== CAFE RESTAURANT MENU =====
+    1. Black Coffee - Rp 15,000
+    2. Cappuccino - Rp 20,000
+    3. Latte - Rp 22,000
+    4. Teh Tarik - Rp 12,000
+    5. Toast - Rp 10,000
+    6. Fried Noodles - Rp 18,000
+    ================================
+    Please choose the menu you would like.
+    Total Discount: 30%
+
+5. Inside the function: Guest
+In main: Andi
+-----
+##### 
+##### Program:
+``` java
+package assignment_03;
+
+import java.util.Scanner;
+
+public class Caffe_24 {
+    public static int calculateTotalPrice_24(int menuChoice, int itemCount) {
+        int[] itemPrices = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int totalPrice = itemPrices[menuChoice - 1] * itemCount;
+        return totalPrice;
+    }
+    public static void Menu(String customerName, boolean isMember, int visitHours, int totalDiscount) {
+        System.out.println("Welcome, " + customerName + "!");
+        if (isMember) {
+            System.out.println("You are a member, you will get a discount of 10% on every purchase.");
+        }
+        if (visitHours >= 14 && visitHours <= 16) {
+            System.out.println("Happy hours! 20% Discount on all drinks.");
+        }
+        System.out.println("===== CAFE RESTAURANT MENU =====");
+        System.out.println("1. Black Coffee - Rp 15,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
+        System.out.println("3. Latte - Rp 22,000");
+        System.out.println("4. Teh Tarik - Rp 12,000");
+        System.out.println("5. Toast - Rp 10,000");
+        System.out.println("6. Fried Noodles - Rp 18,000");
+        System.out.println("================================");
+        System.out.println("Please choose the menu you would like.");
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        String customerName = "John";
+        boolean isMember = true;
+        int visitHours = 15;
+
+        Menu(customerName, isMember, visitHours, 30);
+
+        System.out.print("Enter the menu number you want to order: ");
+        int menuChoice = input.nextInt();
+        System.out.print("Enter the quantity you want to order: ");
+        int itemCount = input.nextInt();
+
+        if (menuChoice < 1 || menuChoice > 6) {
+            System.out.println("Invalid menu number! Please choose 1 to 6.");
+        } else if (itemCount < 1) {
+            System.out.println("Invalid quantity! It must be at least 1.");
+        } else {
+            int totalPrice = calculateTotalPrice_24(menuChoice, itemCount);
+            int discountPercent = 0;
+            if (isMember) {
+                discountPercent += 10;
+            }
+            if (visitHours >= 14 && visitHours <= 16 && menuChoice <= 4) {
+                discountPercent += 20;
+            }
+
+            int discountAmount = totalPrice * discountPercent / 100;
+            int finalPrice = totalPrice - discountAmount;
+
+            System.out.println("Total Price: Rp " + totalPrice);
+            System.out.println("Discount (" + discountPercent + "%): Rp " + discountAmount);
+            System.out.println("Final Price: Rp " + finalPrice);
+        }
+
+        input.close();
+    }
+}
+```
+##### OutPut:
+    Welcome, John!
+    You are a member, you will get a discount of 10% on every purchase.
+    Happy hours! 20% Discount on all drinks.
+    ===== CAFE RESTAURANT MENU =====
+    1. Black Coffee - Rp 15,000
+    2. Cappuccino - Rp 20,000
+    3. Latte - Rp 22,000
+    4. Teh Tarik - Rp 12,000
+    5. Toast - Rp 10,000
+    6. Fried Noodles - Rp 18,000
+        ================================
+    Please choose the menu you would like.
+    Enter the menu number you want to order: 1
+    Enter the quantity you want to order: 4
+    Total Price: Rp 60000
+    Discount (30%): Rp 18000
+    Final Price: Rp 42000
+
+###### Questions:
+1. State the return type and the parameters of the function
+calculateTotalPriceAttendanceNo, and explain what each parameter means in the
+context of the cafe program. Compare it with the Menu() function, which is of type
+void. When does a function need a return value, and when does it not?
+2. Do the following two experiments, then compare the results:
+a. Call calculateTotalPriceAttendanceNo without storing its return value in the
+variable totalPayment.
+b. Delete the line return totalPrice; and then compile.
+Which one causes an error and which one does not? What can you conclude about
+the rules for using return?
+3. Run the program and enter menu number 7, then 0. What error appears and what
+causes it? Next, modify the program so that:
+a. the user can order more than one type of menu item (for example, menu items 1
+and 3 at once) and the program displays the grand total of the order;
+b. menu numbers outside the range 1 to 6 are rejected with the message "Menu not
+available".
+4. Create a new function calculateDiscount(int total, String promoCode,
+boolean isMember) that returns the discount amount. 
+a. If promoCode is "DISCOUNT50", the discount is 50%. If it is "DISCOUNT30", the
+discount is 30%. Otherwise, display "Invalid promo code" and apply no promo
+code discount.
+b. Member customers get an additional 10% discount.
+c. The main function displays the total price, the discount amount, and the total to
+be paid.
+(Hint: pay attention to the order of multiplication and division operations on the
+int type so that the discount result is not truncated.)
+
+###### Answewrs:
+1. The function calculateTotalPriceAttendanceNo has the return type int, and its parameters are menuChoice (int) and itemCount (int). menuChoice is the menu number the customer picks (1 to 6), and itemCount is how many portions they order. Menu() is void because it only prints the menu and gives nothing back. A function needs a return value when the caller needs a result to use later (like the total price). It does not need one when it only performs an action such as printing.
+2. (a) Calling the function without storing the return value does NOT cause an error. The program runs, but the result is simply thrown away. (b) Deleting return totalPrice; DOES cause a compile error ("missing return statement"), because an int function must return an int. Conclusion: a function with a non-void return type must always return a value, but the caller is free to ignore it.
+
+3. Entering menu number 7 or 0 causes an ArrayIndexOutOfBoundsException. This happens because the array has only 6 items (index 0 to 5), and the code uses menuChoice - 1, giving index 6 or -1, which do not exist.
+ ``` java
+ public class CafeAttendanceNo {
+
+    public static void Menu(String customerName, boolean isMember) {
+        System.out.println("Welcome, " + customerName + "!");
+        if (isMember) {
+            System.out.println("You are a member, enjoy 10% off every purchase!");
+        }
+        System.out.println("===== CAFE RESTAURANT MENU =====");
+        System.out.println("1. Black Coffee - Rp 15,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
+        System.out.println("3. Latte - Rp 22,000");
+        System.out.println("4. Teh Tarik - Rp 12,000");
+        System.out.println("5. Toast - Rp 10,000");
+        System.out.println("6. Fried Noodles - Rp 18,000");
+        System.out.println("================================");
+        System.out.println("Please choose the menu you would like.");
+    }
+
+    public static int calculateTotalPriceAttendanceNo(int menuChoice, int itemCount) {
+        int[] itemPrices = {15000, 20000, 22000, 12000, 10000, 18000};
+        return itemPrices[menuChoice - 1] * itemCount;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Menu("Andi", true);
+
+        int grandTotal = 0;
+        while (true) {
+            System.out.print("\nEnter menu number (0 to finish): ");
+            int menuChoice = sc.nextInt();
+
+            if (menuChoice == 0) {
+                break;
+            }
+            if (menuChoice < 1 || menuChoice > 6) {
+                System.out.println("Menu not available");
+                continue;
+            }
+
+            System.out.print("Enter the number of items: ");
+            int itemCount = sc.nextInt();
+
+            grandTotal += calculateTotalPriceAttendanceNo(menuChoice, itemCount);
+        }
+
+        System.out.println("Grand total of your order: Rp" + grandTotal);
+        sc.close();
+    }
+} 
+``` 
+###### OUTPUT:
+    Welcome, Andi!
+    You are a member, enjoy 10% off every purchase!
+    ===== CAFE RESTAURANT MENU =====
+    1. Black Coffee - Rp 15,000
+    2. Cappuccino - Rp 20,000
+    3. Latte - Rp 22,000
+    4. Teh Tarik - Rp 12,000
+    5. Toast - Rp 10,000
+    6. Fried Noodles - Rp 18,000
+    ================================
+    Please choose the menu you would like.
+
+    Enter menu number (0 to finish): 3
+    Enter the number of items: 2
+
+    Enter menu number (0 to finish): 3
+    Enter the number of items: 2
+
+    Enter menu number (0 to finish): 3
+    Enter the number of items: 2
+
+    Enter menu number (0 to finish): 0
+    Grand total of your order: Rp132000
+
+4. Program Modified:
+``` java
+package assignment_03;
+import java.util.Scanner;
+import java.util.ArrayList;
+public class CafeAttendanceNo {
+
+    public static void Menu(String customerName, boolean isMember) {
+        System.out.println("Welcome, " + customerName + "!");
+        if (isMember) {
+            System.out.println("You are a member, enjoy 10% off every purchase!");
+        }
+        System.out.println("===== CAFE RESTAURANT MENU =====");
+        System.out.println("1. Black Coffee - Rp 15,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
+        System.out.println("3. Latte - Rp 22,000");
+        System.out.println("4. Teh Tarik - Rp 12,000");
+        System.out.println("5. Toast - Rp 10,000");
+        System.out.println("6. Fried Noodles - Rp 18,000");
+        System.out.println("================================");
+        System.out.println("Please choose the menu you would like.");
+    }
+
+    public static int calculateTotalPriceAttendanceNo(int menuChoice, int itemCount) {
+        int[] itemPrices = {15000, 20000, 22000, 12000, 10000, 18000};
+        return itemPrices[menuChoice - 1] * itemCount;
+    }
+
+    public static int calculateDiscount(int total, String promoCode, boolean isMember) {
+        int discount = 0;
+        if (promoCode.equals("DISCOUNT50")) {
+            discount += total * 50 / 100;
+        } else if (promoCode.equals("DISCOUNT30")) {
+            discount += total * 30 / 100;
+        } else {
+            System.out.println("Invalid promo code");
+        }
+
+        // Additional 10% for members
+        if (isMember) {
+            discount += total * 10 / 100;
+        }
+
+        return discount;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter customer name: ");
+        String customerName = sc.nextLine();
+
+        System.out.print("Are you a member? (y/n): ");
+        boolean isMember = sc.nextLine().equalsIgnoreCase("y");
+
+        Menu(customerName, isMember);
+
+        int grandTotal = 0;
+        while (true) {
+            System.out.print("\nEnter menu number (0 to finish): ");
+            int menuChoice = sc.nextInt();
+
+            if (menuChoice == 0) {
+                break;
+            }
+            if (menuChoice < 1 || menuChoice > 6) {
+                System.out.println("Menu not available");
+                continue;
+            }
+
+            System.out.print("Enter the number of items: ");
+            int itemCount = sc.nextInt();
+
+            grandTotal += calculateTotalPriceAttendanceNo(menuChoice, itemCount);
+        }
+
+        sc.nextLine();
+        System.out.print("Enter promo code (DISCOUNT50 / DISCOUNT30): ");
+        String promoCode = sc.nextLine();
+
+        int discount = calculateDiscount(grandTotal, promoCode, isMember);
+        int totalToPay = grandTotal - discount;
+
+        System.out.println("\n========== PAYMENT SUMMARY ==========");
+        System.out.println("Total price  : Rp" + grandTotal);
+        System.out.println("Discount     : Rp" + discount);
+        System.out.println("Total to pay : Rp" + totalToPay);
+        System.out.println("=====================================");
+
+        sc.close();
+    }
+}
+```
+###### opUTPUT:
+    Enter customer name: Muhammad Talha
+    Are you a member? (y/n): y
+    Welcome, Muhammad Talha!
+    You are a member, enjoy 10% off every purchase!
+    ===== CAFE RESTAURANT MENU =====
+    1. Black Coffee - Rp 15,000
+    2. Cappuccino - Rp 20,000
+    3. Latte - Rp 22,000
+    4. Teh Tarik - Rp 12,000
+    5. Toast - Rp 10,000
+    6. Fried Noodles - Rp 18,000
+    ================================
+    Please choose the menu you would like.
+
+    Enter menu number (0 to finish): 2
+    Enter the number of items: 1
+
+    Enter menu number (0 to finish): 3
+    Enter the number of items: 2
+
+    Enter menu number (0 to finish): 4
+    Enter the number of items: 1
+
+    Enter menu number (0 to finish): 2
+    Enter the number of items: 1
+
+    Enter menu number (0 to finish): 0
+    Enter promo code (DISCOUNT50 / DISCOUNT30): DISCOUNT50
+
+    ========== PAYMENT SUMMARY ==========
+    Total price  : Rp96000
+    Discount     : Rp57600
+    Total to pay : Rp38400
+    =====================================
+
+----
 
 
 
