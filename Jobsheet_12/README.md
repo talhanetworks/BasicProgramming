@@ -593,6 +593,160 @@ public class CafeAttendanceNo {
     =====================================
 
 ----
+### 2.4 Experiment 4: Varargs Functions
+1. Create a new class and save the file as CafeVisitorsAttendanceNo.java.
+2. Create a function listVisitors (of type void) inside the class using a varargs parameter
+3. Create a main function inside the class, and execute the listVisitors function from
+inside the main function.
+4. Run the program and observe the result
+5. Add the following two lines to the main function, below the code in step 3 above:
 
+##### Program:
+``` java
+package assignment_04;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CafeVisitors_24 {
+    static void listvisitores (String ... visitorNames) {
+        System.out.println("Visitor Name:");
+        for (int i = 0; i < visitorNames.length; i++) {
+            System.out.println("- " + visitorNames[i]);
+        }
+    }
+    public static void main (String[] args){
+        listvisitores("John", "Alice", "Bob", "Eve");
+        //listvisitores("Charlie");
+        //listvisitores("Frank", "Grace", "Hannah", "Ivy", "Jack");
+        
+    }
+    
+}
+```
+##### OutPut:
+    Visitor Name:
+    - John
+    - Alice
+    - Bob
+    - Eve
+
+##### Questions:
+##### Answers:
+1. The three dots ... are called varargs (variable arguments). They mean the function can accept any number of Strings: zero, one, two, or many.
+	* No compile-time error
+	* No run-time error
+	* The program still runs
+2. Modified forecah loop:
+``` java
+package assignment_04;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CafeVisitors_24 {
+    static void listvisitores (String ... visitorNames) {
+        System.out.println("Visitor Name:");
+        for (String name : visitorNames)
+            System.out.println("- " + name);
+        /*for (int i = 0; i < visitorNames.length; i++) {
+            System.out.println("- " + visitorNames[i]);
+        }*/
+    }
+    public static void main (String[] args){
+        listvisitores("John", "Alice", "Bob", "Eve");
+        //listvisitores("Charlie");
+        //listvisitores("Frank", "Grace", "Hannah", "Ivy", "Jack");
+        
+    }
+    
+}
+```
+3. Add the Table nO:
+``` java
+package assignment_04;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CafeVisitors_24 {
+    static void listvisitores (int tableNO, String ... visitorNames) {
+        System.out.println("Table No: " + tableNO);
+        System.out.println("Visitor Name:");
+        for (String name : visitorNames)
+            System.out.println("- " + name);
+        /*for (int i = 0; i < visitorNames.length; i++) {
+            System.out.println("- " + visitorNames[i]);
+        }*/
+    }
+    public static void main (String[] args){
+        listvisitores(5, "John", "Alice", "Bob", "Eve");
+        //listvisitores(2, "Charlie");
+        //listvisitores(3, "Frank", "Grace", "Hannah", "Ivy", "Jack");
+        
+    }
+    
+}
+```
+###### 0utput:
+    Table No: 5
+    Visitor Name:
+    - John
+    - Alice
+    - Bob
+    - Eve
+
+Two rules for varargs in Java:
+
+	1. A varargs parameter must always be the last parameter in the method's parameter list.
+	2. A method can have only one varargs parameter.
+
+4. make a neew mathold for the clerification:
+``` java
+package assignment_04;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CafeVisitors_24 {
+    static int calculateTotalPurchase(int... prices){
+        int total = 0;
+        for ( int price: prices){
+            total += price;
+        }
+        return total;
+    }
+    static void listvisitores (int tableNO, String ... visitorNames) {
+        System.out.println("Table No: " + tableNO);
+        System.out.println("Visitor Name:");
+        for (String name : visitorNames)
+            System.out.println("- " + name);
+        /*for (int i = 0; i < visitorNames.length; i++) {
+            System.out.println("- " + visitorNames[i]);
+        }*/
+    }
+    public static void main (String[] args){
+        int total1= calculateTotalPurchase (15000);
+        System.out.println("Total Purchase 1: " + total1);
+        int total3= calculateTotalPurchase (10000, 20000, 30000);
+        System.out.println("Total Purchase 2: " + total3);
+        int total5= calculateTotalPurchase (5000, 10000, 15000, 20000, 25000);
+        System.out.println("Total Purchase 3: " + total5);
+        
+        
+        System.out.println();
+        listvisitores(5, "John", "Alice", "Bob", "Eve");
+        //listvisitores(2, "Charlie");
+        //listvisitores(3, "Frank", "Grace", "Hannah", "Ivy", "Jack");
+        
+    }
+    
+}
+
+```
+##### Out Put:
+    Total Purchase 1: 15000
+    Total Purchase 2: 60000
+    Total Purchase 3: 75000
+
+    Table No: 5
+    Visitor Name:
+    - John
+    - Alice
+    - Bob
+    - Eve
+---
 
 
