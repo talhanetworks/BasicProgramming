@@ -748,5 +748,589 @@ public class CafeVisitors_24 {
     - Bob
     - Eve
 ---
+### 2.5 Experiment 5: Writing Programs with Functions versus Without Functions
+1. Create a new class and save the file as CuboidCalculatorAttendanceNo.java.
+2. Create a program to calculate the area of a rectangle and the volume of a cuboid
+without using functions.
+3. If the program above, which calculates the area of a rectangle and the volume of a
+cuboid, is written with functions, it has three functions, namely calculateArea,
+calculateVolume, and the main function, as shown below:
+###### Program:
+``` java
+package assignment_05;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CuboidCalculator_24 {
+
+    public static void main (String [] args){
+        Scanner input = new Scanner (System.in);
+        int length, width , height, area, volume;
+
+        System.out.print("Enter the Length: ");
+        length = input.nextInt();
+        System.out.print("Enter the Width: ");
+        width = input.nextInt();
+        System.out.print("Enter the Height: ");
+        height = input.nextInt();
+
+        area = calculateArea(length, width);
+        System.out.println("The Area of the Cuboid is: " + area);
+        
+        volume = calculateVolume(length, width, height);
+        System.out.println("The Volume of the Cuboid is: " + volume);
+
+    }
+    static int calculateArea(int length, int width){
+        int area = length * width;
+        return area;
+    }
+    static int calculateVolume( int lenght , int width, int height){
+        int volume = lenght * width * height;
+        return volume;
+    }
+    
+}
+```
+##### Output:
+    Enter the Length: 12
+    Enter the Width: 32
+    Enter the Height: 43
+    The Area of the Cuboid is: 384
+    The Volume of the Cuboid is: 16512
+##### Questions: 
+1. Run the program CuboidCalculatorAttendanceNo in both the version without
+functions and the version with functions, using the input length = 4, width = 3, and
+height = 5. Is the output the same? Describe the execution order in the version with
+functions, from the moment the program starts until the area of the rectangle and the
+volume of the cuboid are displayed, including when the calculateArea function is
+called from inside calculateVolume.
+2. Look at the following program. Without running it, write down the output of the
+program, then run it to check your answer. Explain the order of function calls that
+occurs on lines 18 to 21.
+3. The calculateVolume function is declared with the parameter order (int height,
+int a, int b) and called with calculateVolume(height, length, width).
+If the call is changed to calculateVolume(length, width, height), is the
+result different? Why? Give one other example of a function whose result becomes
+wrong if the order of its arguments is swapped. Can the compiler detect such a
+mistake? Compare it with the call Menu(true, "Andi") in Experiment 2.
+4. Add the function calculateCuboidSurfaceArea(int length, int width,
+int height) that makes use of the calculateArea function. Then use the program to
+calculate the surface area and volume of 3 cuboids of different sizes. Compare it with
+doing the same thing in the version without functions: which version has more concise
+code and is easier to fix if a formula is wrong? Explain why.
+
+##### Answers:
+1. The area of the rectangle is 12
+The volume of the cuboid is 60
+
+Execution order (version with functions):
+
+	1. Program starts in main.
+	2. Reads length = 4, width = 3, height = 5.
+	3. Calls calculateArea(4, 3) returns 12, prints area.
+	4. Calls calculateVolume(5, 4, 3).
+	5. Inside calculateVolume, it calls calculateArea(4, 3) again returns 12.
+	6. Then 12 × 5 = 60, returned to main and printed.
+
+2. OUt put will be 
+    8 6 4 2 
+    3 1
+
+3. Is the result different? Yes.
+
+Original call: calculateVolume(height, length, width) means height = 5, a = 4, b = 3, so the result is 4 × 3 × 5 = 60 (correct).
+
+Changed call: calculateVolume(length, width, height) means height = 4, a = 3, b = 5, so the result is 3 × 5 × 4 = 60. For a cuboid, multiplication is commutative, so the number happens to stay the same.
+
+Why it is risky: arguments are matched by position, not by name. If the formula were not symmetric, the answer would be wrong.
+
+Another example (order matters):
+
+    static int subtract(int a, int b) {
+    return a - b;
+    }
+
+    subtract(10, 3) = 7, but subtract(3, 10) = -7.
+
+Can the compiler detect it? Not here, because all parameters are int, so any order compiles. In Experiment 2, Menu(true, "Andi") gives a compile error because the types (boolean, String) don't match (String, boolean). The compiler only catches wrong order when the types are different.
+
+4. Modify the program:
+``` java
+package assignment_05;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CuboidCalculator_24 {
+
+    public static void main (String [] args){
+        Scanner input = new Scanner (System.in);
+        int length, width , height, area, volume;
+
+        System.out.print("Enter the Length: ");
+        length = input.nextInt();
+        System.out.print("Enter the Width: ");
+        width = input.nextInt();
+        System.out.print("Enter the Height: ");
+        height = input.nextInt();
+
+        area = calculateArea(length, width);
+        System.out.println("The Area of the Cuboid is: " + area);
+
+        volume = calculateVolume(length, width, height);
+        System.out.println("The Volume of the Cuboid is: " + volume);
 
 
+        System.out.println("Surface 1: " + calculateCuboidSurfaceArea(4, 3, 5));
+        System.out.println("Volume 1: " + calculateVolume(5, 4, 3));
+
+        System.out.println("Surface 2: " + calculateCuboidSurfaceArea(2, 2, 2));
+        System.out.println("Volume 2: " + calculateVolume(2, 2, 2));
+
+        System.out.println("Surface 3: " + calculateCuboidSurfaceArea(6, 4, 3));
+        System.out.println("Volume 3: " + calculateVolume(3, 6, 4));
+
+    }
+    static int calculateArea(int length, int width){
+        int area = length * width;
+        return area;
+    }
+    static int calculateVolume( int lenght , int width, int height){
+        int volume = lenght * width * height;
+        return volume;
+    }
+    static int calculateCuboidSurfaceArea(int length, int width, int height){
+        
+        int base = calculateArea(length, width);
+        int front = calculateArea(length, height);
+        int side = calculateArea(width, height);
+         return 2 * (base + front + side);
+        }
+}
+```
+##### OutPut:
+    Enter the Length: 3
+    Enter the Width: 4
+    Enter the Height: 5
+    The Area of the Cuboid is: 12
+    The Volume of the Cuboid is: 60
+    Surface 1: 94
+    Volume 1: 60
+    Surface 2: 24
+    Volume 2: 8
+    Surface 3: 108
+    Volume 3: 72
+----
+
+#### Assignment # 03 Self Based
+###### 1. Create a solid geometry program according to your attendance number. In each
+variant, at least one function must call another function.
+a. Odd attendance numbers: create a class CylinderConeAttendanceNo with the
+following functions:
+- circleArea(double r) which returns the area of a circle
+- cylinderVolume(double r, double h) which calls the circleArea
+function
+- cylinderSurfaceArea(double r, double h)
+- coneVolume(double r, double h) which calls the cylinderVolume
+function and then divides the result by 3
+b. Even attendance numbers: create a class CubePyramidAttendanceNo with the
+following functions:
+- squareArea(int s) which returns the area of a square
+- cubeVolume(int s)
+- cubeSurfaceArea(int s) which calls the squareArea function
+- squarePyramidVolume(int s, int h) which calls the squareArea
+function and returns a value of type double (volume = base area × height ÷
+3). Make sure the division result is not truncated.
+c. The main function repeatedly displays a menu of calculation options, reads the
+required input, calls the appropriate function, and stops when the user chooses
+0.
+
+##### Prpgram:
+``` java
+package Assignment_06;
+import java.util.Scanner;
+import java.util.Arrays;
+public class CylinderCone_24 {
+    public static double circleArea(double r) {
+        return Math.PI * r * r;
+    }
+    public static double cylinderVolume(double r, double h) {
+        return circleArea(r) * h;
+    }
+    public static double cylinderSurfaceArea(double r, double h) {
+        double baseAreas = 2 * circleArea(r);
+        double sideArea = 2 * Math.PI * r * h;
+        return baseAreas + sideArea;
+    }
+    public static double coneVolume(double r, double h) {
+        return cylinderVolume(r, h) / 3.0;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice = -1;
+        while (choice != 0) {
+            System.out.println("\n=== CYLINDER & CONE CALCULATOR ===");
+            System.out.println("1. Circle Area");
+            System.out.println("2. Cylinder Volume");
+            System.out.println("3. Cylinder Surface Area");
+            System.out.println("4. Cone Volume");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
+            choice = sc.nextInt();
+
+            if (choice == 0) {
+                System.out.println("Program stopped. Goodbye!");
+                break;
+            }
+
+            if (choice >= 1 && choice <= 4) {
+                System.out.print("Enter radius (r): ");
+                double r = sc.nextDouble();
+
+                if (choice == 1) {
+                    System.out.printf("Circle Area = %.2f\n", circleArea(r));
+                } else {
+                    System.out.print("Enter height (h): ");
+                    double h = sc.nextDouble();
+
+                    if (choice == 2) {
+                        System.out.printf("Cylinder Volume = %.2f\n", cylinderVolume(r, h));
+                    } else if (choice == 3) {
+                        System.out.printf("Cylinder Surface Area = %.2f\n", cylinderSurfaceArea(r, h));
+                    } else if (choice == 4) {
+                        System.out.printf("Cone Volume = %.2f\n", coneVolume(r, h));
+                    }
+                }
+            } else {
+                System.out.println("Invalid option. Please choose 0-4.");
+            }
+        }
+
+        sc.close();
+    }
+}
+```
+##### OUtPut:
+    === CYLINDER & CONE CALCULATOR ===
+    1. Circle Area
+    2. Cylinder Volume
+    3. Cylinder Surface Area
+    4. Cone Volume
+    0. Exit
+    Choose an option: 1
+    Enter radius (r): 2 
+    Circle Area = 12.57
+
+    === CYLINDER & CONE CALCULATOR ===
+    1. Circle Area
+    2. Cylinder Volume
+    3. Cylinder Surface Area
+    4. Cone Volume
+    0. Exit
+    Choose an option: 2
+    Enter radius (r): 12
+    Enter height (h): 32
+    Cylinder Volume = 14476.46
+
+    === CYLINDER & CONE CALCULATOR ===
+    1. Circle Area
+    2. Cylinder Volume
+    3. Cylinder Surface Area
+    4. Cone Volume
+    0. Exit
+    Choose an option: 2
+    Enter radius (r): 2
+    Enter height (h): 12
+    Cylinder Volume = 150.80
+
+    === CYLINDER & CONE CALCULATOR ===
+    1. Circle Area
+    2. Cylinder Volume
+    3. Cylinder Surface Area
+    4. Cone Volume
+    0. Exit
+Choose an option: 0
+Program stopped. Goodbye!
+
+----
+###### 2. A waste bank records the weight of waste deposits (kg) from N customers. 
+Create a class WasteBankAttendanceNo that contains the following functions:
+a. Function inputDeposits to:
+- Receive the parameter n (the number of customers)
+- Read the deposit weight of each customer from user input
+- Return an array containing the deposit data (return type double[])
+b. Function displayDeposits to:
+- Receive a parameter in the form of a deposit array
+- Display the deposit weight of each customer
+c. Function totalDeposits to:
+- Receive a parameter in the form of a deposit array
+- Calculate and return the total deposit weight of all customers (return type
+double)
+d. Function calculateBalance to:
+- Receive the parameters deposit weight (kg) and price per kg
+- Return the balance in rupiah (return type double). Use a price of Rp3,000 per
+kg and display the balance of each customer
+e. Function topDepositor to:
+- Receive a parameter in the form of a deposit array
+- Return the index of the customer with the largest deposit (return type int)
+f. Function main to:
+- Read the value of N (the number of customers) from user input
+- Call all of the functions above and display the results
+
+##### Program:
+``` java
+package Assignment_06;
+import java.util.Scanner;
+import java.util.Arrays;
+public class WasteBank_24 {
+    public static double[] inputDeposits(int n) {
+        Scanner sc = new Scanner(System.in);
+        double[] deposits = new double[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter deposit (kg) for customer " + (i + 1) + ": ");
+            deposits[i] = sc.nextDouble();
+        }
+        return deposits;
+    }
+    public static void displayDeposits(double[] deposits) {
+        System.out.println("\n--- Deposit List ---");
+        for (int i = 0; i < deposits.length; i++) {
+            System.out.println("Customer " + (i + 1) + ": " + deposits[i] + " kg");
+        }
+    }
+    public static double totalDeposits(double[] deposits) {
+        double total = 0;
+        for (int i = 0; i < deposits.length; i++) {
+            total = total + deposits[i];
+        }
+        return total;
+    }
+    public static double calculateBalance(double weight, double pricePerKg) {
+        double balance = weight * pricePerKg;
+        return balance;
+    }
+    public static int topDepositor(double[] deposits) {
+        int maxIndex = 0;
+        for (int i = 0; i < deposits.length; i++) {
+            if (deposits[i] > deposits[maxIndex]) {
+                maxIndex = i;
+            }
+        }
+        return maxIndex;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of customers: ");
+        int n = sc.nextInt();
+        double[] data = inputDeposits(n);
+        displayDeposits(data);
+        double total = totalDeposits(data);
+        System.out.println("\nTotal Deposit: " + total + " kg");
+
+        System.out.println("\n--- Customer Balances ---");
+        for (int i = 0; i < data.length; i++) {
+            double money = calculateBalance(data[i], 3000);
+            System.out.println("Customer " + (i + 1) + ": Rp" + (long )money);
+        }
+        int highest = topDepositor(data);
+        System.out.println("\nLargest Depositor: Customer " + (highest + 1) 
+                           + " (" + data[highest] + " kg)");
+    }
+}
+```
+##### OutPut:
+    Enter number of customers: 3
+    Enter deposit (kg) for customer 1: 23400
+    Enter deposit (kg) for customer 2: 22000
+    Enter deposit (kg) for customer 3: 32000
+
+    --- Deposit List ---
+    Customer 1: 23400.0 kg
+    Customer 2: 22000.0 kg
+    Customer 3: 32000.0 kg
+
+    Total Deposit: 77400.0 kg
+
+    --- Customer Balances ---
+    Customer 1: Rp70200000
+    Customer 2: Rp66000000
+    Customer 3: Rp96000000
+
+    Largest Depositor: Customer 3 (32000.0 kg)
+
+----
+##### 3. Mr. Rudi runs a laundry business. Below is a summary of the laundry weight (kg) for 4
+types of services over 6 days:
+a. Create a class LaundrySummaryAttendanceNo that is used to store and process
+the data above using a 2-dimensional array, as well as 1-dimensional arrays for
+the service names and the price per kg. Inside the class, create and use the
+following functions:
+- A function to input the laundry weight data of every service for every day.
+- A function to display all of the data in table form.
+- The function totalPerService(int[][] data, int serviceIndex)
+that returns the total laundry weight of one service over 6 days.
+- A function to display the service with the highest total laundry weight (display
+the service name and its total).
+- The function busiestDay(int[][] data) that returns the index of the
+day with the largest total laundry weight.
+- A function to calculate and display the income of each service as well as the
+total income over 6 days.
+Use the main function to call all of the functions above and display the results.
+b. Modify the program in 3 (a) so that the number of services and the number of
+days are read from user input. For each service, the service name and the price
+per kg are also read from user input, while the days are simply displayed as Day
+1, Day 2, and so on. Adjust the array sizes and the calculation process so that the
+program keeps working correctly.
+
+#### Program:
+``` java
+package Assignment_06;
+import java.util.Scanner;
+import java.util.Arrays;
+public class LundrySummary_24 {
+    public static void inputData(int[][] data, String[] services, String[] days) {
+        Scanner sc = new Scanner(System.in);
+
+        for (int i = 0; i < services.length; i++) {
+            System.out.println("\nEnter weight (kg) for " + services[i] + ":");
+            for (int j = 0; j < days.length; j++) {
+                System.out.print("  " + days[j] + ": ");
+                data[i][j] = sc.nextInt();
+            }
+        }
+    }
+    public static void displayTable(int[][] data, String[] services, int[] prices, String[] days) {
+        System.out.println("\n==================== LAUNDRY SUMMARY TABLE ====================");
+        System.out.print("Service\t\tPrice\t");
+        for (int j = 0; j < days.length; j++) {
+            System.out.print(days[j] + "\t");
+        }
+        System.out.println("\n---------------------------------------------------------------");
+
+        for (int i = 0; i < services.length; i++) {
+            System.out.print(services[i] + "\tRp" + prices[i] + "\t");
+            for (int j = 0; j < days.length; j++) {
+                System.out.print(data[i][j] + "\t");
+            }
+            System.out.println();
+        }
+        System.out.println("===============================================================");
+    }
+    public static int totalPerService(int[][] data, int serviceIndex) {
+        int total = 0;
+        for (int j = 0; j < data[serviceIndex].length; j++) {
+            total = total + data[serviceIndex][j];
+        }
+        return total;
+    }
+    public static void highestService(int[][] data, String[] services) {
+        int maxWeight = 0;
+        int maxIndex = 0;
+
+        for (int i = 0; i < services.length; i++) {
+            int total = totalPerService(data, i); // Reuse function #3
+            if (total > maxWeight) {
+                maxWeight = total;
+                maxIndex = i;
+            }
+        }
+        System.out.println("\nHighest Weight Service: " + services[maxIndex] + " (" + maxWeight + " kg)");
+    }
+    public static int busiestDay(int[][] data) {
+        int maxDayWeight = 0;
+        int bestDayIndex = 0;
+        for (int j = 0; j < data[0].length; j++) {
+            int dayTotal = 0;
+            for (int i = 0; i < data.length; i++) {
+                dayTotal = dayTotal + data[i][j];
+            }
+
+            if (dayTotal > maxDayWeight) {
+                maxDayWeight = dayTotal;
+                bestDayIndex = j;
+            }
+        }
+        return bestDayIndex;
+    }
+    public static void displayIncome(int[][] data, String[] services, int[] prices) {
+        int totalIncome = 0;
+        System.out.println("\n--- Income Summary ---");
+
+        for (int i = 0; i < services.length; i++) {
+            int weight = totalPerService(data, i); // Reuse function #3
+            int income = weight * prices[i];
+            totalIncome = totalIncome + income;
+
+            System.out.println(services[i] + ": Rp" + income);
+        }
+        System.out.println("Total Income (6 days): Rp" + totalIncome);
+    }
+    public static void main(String[] args) {
+        String[] services = {"Wash & Dry", "Wash & Iron", "Iron Only", "Express"};
+        int[] prices = {6000, 8000, 5000, 12000};
+        String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+
+        int[][] laundryData = new int[4][6];
+        inputData(laundryData, services, days);
+        displayTable(laundryData, services, prices, days);
+        highestService(laundryData, services);
+        int busiestIndex = busiestDay(laundryData);
+        System.out.println("Busiest Day: " + days[busiestIndex]);
+        displayIncome(laundryData, services, prices);
+    }
+}
+```
+##### OutPut:
+    Enter weight (kg) for Wash & Dry:
+     Mon: 12
+     Tue: 15
+     Wed: 10
+     Thu: 18
+     Fri: 20
+     Sat: 25
+
+    Enter weight (kg) for Wash & Iron:
+      Mon: 20
+      Tue: 18
+      Wed: 22
+      Thu: 15
+      Fri: 30
+      Sat: 35
+
+    Enter weight (kg) for Iron Only:
+      Mon: 8
+      Tue: 5
+      Wed: 10
+      Thu: 7
+      Fri: 6
+      Sat: 12
+
+    Enter weight (kg) for Express:
+      Mon: 3
+      Tue: 6
+      Wed: 2
+      Thu: 5
+      Fri: 8
+      Sat: 10
+
+    ==================== LAUNDRY SUMMARY TABLE ====================
+    Service         Price   Mon     Tue     Wed     Thu     Fri     Sat
+    ---------------------------------------------------------------
+    Wash & Dry      Rp6000  12      15      10      18      20      25
+    Wash & Iron     Rp8000  20      18      22      15      30      35
+    Iron Only       Rp5000  8       5       10      7       6       12
+    Express Rp12000 3       6       2       5       8       10
+    ===============================================================
+
+    Highest Weight Service: Wash & Iron (140 kg)
+    Busiest Day: Sat
+
+    --- Income Summary ---
+    Wash & Dry: Rp600000
+    Wash & Iron: Rp1120000
+    Iron Only: Rp240000
+    Express: Rp408000
+    Total Income (6 days): Rp2368000
+
+----
